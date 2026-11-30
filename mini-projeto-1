@@ -200,7 +200,23 @@ def gerar_texto(modelo, n_frases):
 
 # 3.2
 
-# 3.3
+# 3.3 a)
+
+# 3.3 b)
+
+# 4.1 a)
+
+# 4.1 b)
+
+# 4.1 c)
+
+# 4.1 d)
+
+# 4.2 a)
+
+# 4.2 b)
+
+# 4.2 c)
 
 #main
 def main():
