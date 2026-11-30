@@ -174,7 +174,7 @@ def formatar(tokens):
 
     for token in tokens:
         if token in FIM:
-            frase += token + " "
+            frase = frase.rstrip() + token + " "
             maiuscula = True
         else:
             if maiuscula:
@@ -197,6 +197,22 @@ def gerar_texto(modelo, n_frases):
     return " ".join(texto)
 
 # 3.1
+def construir_modelos(tokens, n):
+    modelos = {}
+
+    for i in range(len(tokens) - n):
+        contexto = tuple(tokens[i:i+n])
+        proximo_token = tokens[i+n]
+
+        if contexto not in modelos:
+            modelos[contexto] = {}
+
+        if proximo_token not in modelos[contexto]:
+            modelos[contexto][proximo_token] = 0
+
+        modelos[contexto][proximo_token] += 1
+
+    return modelos
 
 # 3.2
 
@@ -221,7 +237,7 @@ def gerar_texto(modelo, n_frases):
 #main
 def main():
 #1.1 a)
-    linhas = ler_linhas("amor_de_perdicao.txt")
+    linhas = ler_linhas("nome.txt")
 
 #1.1 b)
     corpo = extrair_corpo(linhas)
@@ -254,5 +270,8 @@ def main():
 #2.5
     texto_gerado = gerar_texto(modelo, 3)
     print("Texto gerado: ", texto_gerado)
+#3.1
+    modelos = construir_modelos(tokens, 2) # constrói o modelo de bigramas
+    print("Modelos: ", modelos)
 
 main()
